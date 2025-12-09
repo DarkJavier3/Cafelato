@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cafelato - Inicio</title>
+    <link rel="stylesheet" href="css/home.css"> 
+</head>
+<body>
+    <header>
+        <div class="header-left"></div>
+        <div class="header-center">
+            <h2>Bienvenido a Cafelato ☕</h2>
+            <p id="userGreeting"></p>
+        </div>
+        <div class="header-right">
+            <div class="cart-icon" id="cartIcon">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M9 11V6C9 4.34315 10.3431 3 12 3C13.6569 3 15 4.34315 15 6V11" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M3.5 11H20.5L19.5 20H4.5L3.5 11Z" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="cart-badge" id="cartBadge">0</span>
+            </div>
+            <button id="logoutBtn">Cerrar sesión</button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1>El Arte del Café Perfecto</h1>
+            <p>Descubre sabores únicos en cada taza, preparados con pasión y los mejores granos seleccionados</p>
+            <button class="cta-button" onclick="document.getElementById('coffeeList').scrollIntoView({behavior: 'smooth'})">
+                Ver Menú Completo
+            </button>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <main>
+        <h3>Nuestros Productos Destacados</h3>
+        <div class="filter-tabs">
+            <button class="filter-tab active" data-filter="all">Todos</button>
+            <button class="filter-tab" data-filter="espresso">Espresso</button>
+            <button class="filter-tab" data-filter="latte">Con Leche</button>
+            <button class="filter-tab" data-filter="especial">Especiales</button>
+        </div>
+        <div id="coffeeList"></div>
+    </main>
+
+    <!-- SECCIÓN DE CONTACTO -->
+    <section id="contactSection">
+      <h3>Contáctanos ☕</h3>
+      <form id="contactForm">
+        <input type="text" id="name" placeholder="Tu nombre" required />
+        <input type="email" id="email" placeholder="Tu correo" required />
+        <textarea id="message" rows="5" placeholder="Tu mensaje" required></textarea>
+        <button type="submit">Enviar</button>
+      </form>
+      <p id="statusMessage"></p>
+      <hr />
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section">
+        <h2>Lo Que Dicen Nuestros Clientes</h2>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p>"El mejor café que he probado. La calidad es excepcional y el servicio impecable."</p>
+                <div class="testimonial-author">
+                    <strong>María González</strong>
+                    <span>Cliente frecuente</span>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p>"Increíble variedad y sabor. Ahora es mi café favorito para empezar el día."</p>
+                <div class="testimonial-author">
+                    <strong>Carlos Ramírez</strong>
+                    <span>Amante del café</span>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p>"La entrega es rápida y el empaque impecable. 100% recomendado."</p>
+                <div class="testimonial-author">
+                    <strong>Ana López</strong>
+                    <span>Cliente satisfecha</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h4>Cafelato</h4>
+                <p>Pasión por el café desde 2020</p>
+                <div class="social-icons">
+                    <span>📘</span>
+                    <span>📷</span>
+                    <span>🐦</span>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h4>Enlaces Rápidos</h4>
+                <ul>
+                    <li><a href="#coffeeList">Menú</a></li>
+                    <li><a href="#about">Nosotros</a></li>
+                    <li><a href="#contactSection">Contacto</a></li>
+                    <li><a href="#">Blog</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Contacto</h4>
+                <ul>
+                    <li>📞 +52 123 456 7890</li>
+                    <li>📧 info@cafelato.com</li>
+                    <li>📍 Ciudad de México</li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Horarios</h4>
+                <ul>
+                    <li>Lun - Vie: 7:00 - 22:00</li>
+                    <li>Sábado: 8:00 - 23:00</li>
+                    <li>Domingo: 8:00 - 21:00</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Cafelato. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <div class="notification" id="notification">
+        <span>✓</span>
+        <span id="notificationText">Producto agregado al carrito</span>
+    </div>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <link rel="stylesheet" href="css/home.css">
+    <script type="module" src="js/contactanos.js"></script>
+
+    <script type="module" src="js/home.js"></script>
+    <script type="module" src="js/firebase.js"></script>
+    <script type="module" src="js/logout-contact.js"></script>
+    <script type="module" src="js/connection.js"></script>
+
+
+</body>
+</html>

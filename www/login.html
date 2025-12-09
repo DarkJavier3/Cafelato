@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar sesión - Cafelato</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+  html, body {
+    overscroll-behavior: none;
+    touch-action: pan-y;
+  }
+</style>
+</head>
+<body>
+
+  <!-- BOTÓN REGRESAR -->
+  <a href="index.html" class="back-home-btn">🏠</a>
+
+  <div class="container">
+      <h1>Iniciar sesión</h1>
+      <form id="loginForm">
+        <input type="email" id="loginEmail" placeholder="Correo electrónico" required>
+        <input type="password" id="loginPassword" placeholder="Contraseña" required>
+        <button type="submit">Entrar</button>
+      </form>
+      <p>¿No tienes cuenta? <a href="register.html">Regístrate aquí</a></p>
+      <p><a href="#" id="forgotPasswordLink">¿Olvidaste tu contraseña?</a></p>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script type="module" src="js/login.js"></script>
+<!-- Alerta de sin conexión -->
+<script type="module" src="js/connection.js"></script>
+ 
+</body>
+</html>

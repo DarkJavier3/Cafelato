@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Carrito - Cafelato</title>
+    <link rel="stylesheet" href="css/carrito.css"> 
+</head>
+<body>
+    <header>
+        <h2>🛒 Mi Carrito - Cafelato ☕</h2>
+        <div class="header-actions">
+            <button id="backBtn">← Volver</button>
+            <button id="clearCartBtn">Vaciar Carrito</button>
+        </div>
+    </header>
+
+    <main>
+        <div id="cartContent"></div>
+    </main>
+
+    <!-- Modal de Métodos de Pago -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>💳 Método de Pago</h2>
+                <span class="close-modal">&times;</span>
+            </div>
+            
+            <div class="payment-methods">
+                <div class="payment-option" data-method="card">
+                    <div class="payment-option-header">
+                        <input type="radio" name="paymentMethod" id="card" checked>
+                        <label for="card">
+                            <span class="payment-icon">💳</span>
+                            <span>Tarjeta de Crédito/Débito</span>
+                        </label>
+                    </div>
+                    <div class="payment-details active">
+                        <div class="form-group">
+                            <label>Número de Tarjeta</label>
+                            <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Fecha de Expiración</label>
+                                <input type="text" id="cardExpiry" placeholder="MM/AA" maxlength="5">
+                            </div>
+                            <div class="form-group">
+                                <label>CVV</label>
+                                <input type="text" id="cardCVV" placeholder="123" maxlength="3">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Nombre del Titular</label>
+                            <input type="text" id="cardName" placeholder="Como aparece en la tarjeta">
+                        </div>
+                        <div class="card-brands">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/Visa.svg" alt="Visa">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" alt="Mastercard">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/American_Express_logo_%282018%29.svg" alt="Amex">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="payment-option" data-method="paypal">
+                    <div class="payment-option-header">
+                        <input type="radio" name="paymentMethod" id="paypal">
+                        <label for="paypal">
+                            <span class="payment-icon">🅿️</span>
+                            <span>PayPal</span>
+                        </label>
+                    </div>
+                    <div class="payment-details">
+                        <div class="paypal-info">
+                            <p>Serás redirigido a PayPal para completar tu pago de forma segura.</p>
+                            <img src="https://www.paypalobjects.com/webstatic/mktg/logo/pp_cc_mark_74x46.jpg" alt="PayPal" style="height: 40px;">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="payment-option" data-method="oxxo">
+                    <div class="payment-option-header">
+                        <input type="radio" name="paymentMethod" id="oxxo">
+                        <label for="oxxo">
+                            <span class="payment-icon">🏪</span>
+                            <span>OXXO</span>
+                        </label>
+                    </div>
+                    <div class="payment-details">
+                        <div class="oxxo-info">
+                            <p>Recibirás un código de barras para pagar en cualquier tienda OXXO.</p>
+                            <ul>
+                                <li>✓ Sin comisiones adicionales</li>
+                                <li>✓ Paga en efectivo</li>
+                                <li>✓ 24/7 disponible</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="payment-option" data-method="transfer">
+                    <div class="payment-option-header">
+                        <input type="radio" name="paymentMethod" id="transfer">
+                        <label for="transfer">
+                            <span class="payment-icon">🏦</span>
+                            <span>Transferencia Bancaria</span>
+                        </label>
+                    </div>
+                    <div class="payment-details">
+                        <div class="transfer-info">
+                            <p>Realiza una transferencia a nuestra cuenta bancaria.</p>
+                            <div class="bank-details">
+                                <p><strong>Banco:</strong> BBVA Bancomer</p>
+                                <p><strong>CLABE:</strong> 012345678901234567</p>
+                                <p><strong>Beneficiario:</strong> Cafelato S.A. de C.V.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="order-summary">
+                <h3>Resumen de Compra</h3>
+                <div class="summary-line">
+                    <span>Subtotal:</span>
+                    <span id="modalSubtotal">$0.00</span>
+                </div>
+                <div class="summary-line">
+                    <span>IVA (16%):</span>
+                    <span id="modalTax">$0.00</span>
+                </div>
+                <div class="summary-line total">
+                    <span>Total a Pagar:</span>
+                    <span id="modalTotal">$0.00</span>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button class="btn-cancel" id="cancelPayment">Cancelar</button>
+                <button class="btn-confirm" id="confirmPayment">Confirmar Pago</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Confirmación -->
+    <div id="confirmationModal" class="modal">
+        <div class="modal-content confirmation-modal">
+            <div class="success-icon">✓</div>
+            <h2>¡Pago Exitoso!</h2>
+            <p>Tu pedido ha sido procesado correctamente.</p>
+            <p class="order-number">Número de orden: #<span id="orderNumber"></span></p>
+            <div class="confirmation-details">
+                <p>Recibirás un correo de confirmación con los detalles de tu compra.</p>
+                <p>Tu café estará listo en aproximadamente <strong>15-20 minutos</strong>.</p>
+            </div>
+            <button class="btn-primary" id="closeConfirmation">Entendido</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script src="js/carrito.js"></script> 
+    <script type="module" src="js/home.js"></script>
+    <script type="module" src="js/firebase.js"></script>
+    <script type="module" src="js/logout-contact.js"></script>
+</body>
+</html>

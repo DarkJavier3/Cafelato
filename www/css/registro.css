@@ -1,0 +1,186 @@
+  body {
+      font-family: "Poppins", sans-serif;
+      background-color: #fdf6ee;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .register-container {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 2.5rem 2rem;
+      width: 90%;
+      max-width: 400px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+
+    h1 {
+      color: #5c2e05;
+      margin-bottom: 1.5rem;
+      font-weight: 600;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 1rem;
+      border: 1px solid #c9a27d;
+      border-radius: 10px;
+      background-color: #fffdfb;
+      font-size: 15px;
+      transition: border-color 0.3s ease;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #a15d2f;
+      box-shadow: 0 0 5px rgba(161, 93, 47, 0.3);
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(135deg, #8b4513, #d2691e);
+      color: #fff;
+      font-weight: 600;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 10px rgba(139, 69, 19, 0.3);
+    }
+
+    button:hover {
+      background: linear-gradient(135deg, #a0522d, #e47b31);
+      transform: translateY(-2px);
+    }
+
+    p {
+      margin-top: 1rem;
+      color: #5c2e05;
+    }
+
+    a {
+      color: #d2691e;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* ====== RESPONSIVIDAD GENERAL ====== */
+@media (max-width: 768px) {
+    .contenedor {
+        width: 95%;
+        padding: 15px;
+    }
+
+    form {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    label {
+        display: block;
+        font-size: 14px;
+        margin-bottom: 5px;
+        white-space: normal; /* evita que se salga del contenedor */
+    }
+
+    input,
+    select,
+    textarea {
+        width: 100%;
+        font-size: 14px;
+        padding: 10px;
+        box-sizing: border-box;
+    }
+
+    .fila {
+        display: flex;
+        flex-direction: column; 
+        gap: 10px;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+    }
+}
+
+/* ====== RESPONSIVIDAD EXTRA PARA CELULARES PEQUEÑOS ====== */
+@media (max-width: 480px) {
+    label {
+        font-size: 13px;
+    }
+
+    input,
+    select,
+    textarea {
+        font-size: 13px;
+        padding: 8px;
+    }
+
+    .contenedor {
+        padding: 10px;
+    }
+}
+/* 🔥 Alerta de sin conexión para registro */
+.offline-alert {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 40px);
+  max-width: 400px;
+  background: linear-gradient(135deg, #b62c2c, #d32f2f);
+  color: white;
+  padding: 14px 20px;
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: 12px;
+  z-index: 9999;
+  display: none;
+  box-shadow: 0 8px 25px rgba(182, 44, 44, 0.4);
+  animation: fadeInUp 0.4s ease-out;
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Animación */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .offline-alert {
+    width: calc(100% - 30px);
+    padding: 12px 16px;
+    font-size: 0.85rem;
+    bottom: 15px;
+  }
+}
+
+@media (min-width: 768px) {
+  .offline-alert {
+    max-width: 450px;
+    bottom: 25px;
+  }
+}

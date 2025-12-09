@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='utf-8'?>
+<widget id="com.cafelato.app" version="1.0.0"
+        xmlns="http://www.w3.org/ns/widgets"
+        xmlns:cdv="http://cordova.apache.org/ns/1.0">
+
+    <name>Cafelato</name>
+    <description>Aplicación de Cafelato - Tu café favorito</description>
+    <author email="contacto@cafelato.com" href="https://cafelato.com">
+        Cafelato Team
+    </author>
+
+    <content src="index.html" />
+
+    <allow-intent href="http://*/*" />
+    <allow-intent href="https://*/*" />
+
+    <!-- Icono general -->
+    <icon src="www/img/cafelato.jpeg" />
+
+    <!-- Android -->
+    <platform name="android">
+        <icon src="www/img/cafelato.jpeg" />
+        <allow-intent href="market:*" />
+    </platform>
+
+</widget>
